@@ -18,7 +18,7 @@ const MobileDrawer = () => {
     return (
         <>
             {/* Mobile Menu Button */}
-            <div className=" px-4 flex flex-row-reverse md:flex-row justify-between md:justify-around items-center py-3 bg-white">
+            <div className=" px-4 flex flex-row-reverse md:flex-row justify-between md:justify-around items-center ">
                 <button
                     type="text"
                     className="text-3xl px-0 text-black"
