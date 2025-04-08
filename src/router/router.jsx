@@ -1,0 +1,61 @@
+import Layout from "@/layout/Layout";
+import Home from "@/pages/home/Home";
+import LandingPage from "@/pages/landingPage/LandingPage";
+import ProfilePage from "@/pages/profile/ProfilePage";
+import UpdatePassword from "@/pages/profile/UpdatePassword";
+import ForgetPassword from "@/pages/resetPassword/ForgetPassword";
+import PasswordOTP from "@/pages/resetPassword/PasswordOTP";
+import ResetPassword from "@/pages/resetPassword/ResetPassword";
+import SignIn from "@/pages/signIn/SignIn";
+import SignUp from "@/pages/signUp/SignUp";
+import OTPVerification from "@/pages/verifyOTP/OTPVerification";
+import PrivateRoute from "@/routes/PrivateRoute";
+import { createBrowserRouter } from "react-router-dom";
+
+const router = createBrowserRouter([
+  {
+    path: "/signup",
+    element: <SignUp />
+  },
+  {
+    path: "/",
+    element: <LandingPage/>
+  },
+  {
+    path: "/otp-verify",
+    element: <OTPVerification/>
+  },
+  {
+    path: "/forget-password",
+    element: <ForgetPassword/>
+  },
+  {
+    path: "/password-reset-otp",
+    element: <PasswordOTP/>
+  },
+  {
+    path:"/reset-password",
+    element: <ResetPassword/>
+  },
+  {
+    path: "/home",
+    element: <Layout />,
+    children: [
+      {
+        path: "/home",
+        element:<PrivateRoute><Home /></PrivateRoute>
+      },
+      {
+        path: "profile",
+        element: <ProfilePage/>
+      },
+      {
+        path: "update-password",
+        element: <UpdatePassword/>
+      }
+    ],
+  },
+
+]);
+
+export default router;
