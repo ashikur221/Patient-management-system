@@ -1,4 +1,8 @@
 import Layout from "@/layout/Layout";
+import MainLayout from "@/layout/MainLayout";
+import About from "@/pages/about/About";
+import Contact from "@/pages/contact/Contact";
+import FAQ from "@/pages/faq/FAQ";
 import Home from "@/pages/home/Home";
 import LandingPage from "@/pages/landingPage/LandingPage";
 import ProfilePage from "@/pages/profile/ProfilePage";
@@ -18,24 +22,47 @@ const router = createBrowserRouter([
     element: <SignUp />
   },
   {
-    path: "/",
-    element: <LandingPage/>
+    path: "/signin",
+    element: <SignIn />
   },
   {
+    path: "/",
+    element: <MainLayout/>,
+    children: [
+      {
+        path: "/",
+        element: <LandingPage />
+      },
+      {
+        path: '/about',
+        element: <About />
+      },
+      {
+        path: '/contact',
+        element: <Contact />
+      },
+      {
+        path: '/faq',
+        element: <FAQ />
+      },
+    ]
+  },
+
+  {
     path: "/otp-verify",
-    element: <OTPVerification/>
+    element: <OTPVerification />
   },
   {
     path: "/forget-password",
-    element: <ForgetPassword/>
+    element: <ForgetPassword />
   },
   {
     path: "/password-reset-otp",
-    element: <PasswordOTP/>
+    element: <PasswordOTP />
   },
   {
-    path:"/reset-password",
-    element: <ResetPassword/>
+    path: "/reset-password",
+    element: <ResetPassword />
   },
   {
     path: "/home",
@@ -43,15 +70,15 @@ const router = createBrowserRouter([
     children: [
       {
         path: "/home",
-        element:<PrivateRoute><Home /></PrivateRoute>
+        element: <PrivateRoute><Home /></PrivateRoute>
       },
       {
         path: "profile",
-        element: <ProfilePage/>
+        element: <ProfilePage />
       },
       {
         path: "update-password",
-        element: <UpdatePassword/>
+        element: <UpdatePassword />
       }
     ],
   },
