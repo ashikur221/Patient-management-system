@@ -16,7 +16,7 @@ const Subscription = () => {
     return (
         <div>
             {/* section Heading  */}
-            <div className='flex flex-col items-center '>
+            <div className='flex flex-col items-center pb-4 md:pb-10'>
                 <CommonTitle className="text-white">
                     Subscription
                 </CommonTitle>

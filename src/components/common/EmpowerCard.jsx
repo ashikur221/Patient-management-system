@@ -8,7 +8,7 @@ const EmpowerCard = () => {
         <div className="">
             <div className="bg-[#e6f2ff] flex flex-col md:flex-row px-5  sm:px-10 md:px-20 relative overflow-visible">
                 {/* Left Content */}
-                <div className="w-full md:w-1/2  z-10">
+                <div className="w-full md:w-1/2  z-10 pb-5">
                     <FirstTitle className="italic ">
                         Empower your <br /> practice with Dodoc
                     </FirstTitle>

@@ -10,8 +10,8 @@ const Footer = () => {
   }
 
   return (
-    <div>
-      <div className="border-t mt-20">
+    <div className='border-t mt-20 w-11/12 mx-auto'>
+      <div className="  ">
         <div className=" py-4 flex items-center justify-between gap-4">
           <div className="">
             <img src={logo} alt="" />

@@ -11,7 +11,7 @@ const MobileNav = () => {
     }
     return (
         <div>
-            <div className="my-5">
+            <div className="my-5 px-5">
                 <div className=" py-4 flex items-center justify-between gap-4">
                     <div className="">
                         <img src={logo} alt="" />
