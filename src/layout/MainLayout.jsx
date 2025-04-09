@@ -1,5 +1,6 @@
 import LandingNav from '@/pages/landingPage/LandingNav';
 import MobileNav from '@/pages/landingPage/MobileNav';
+import Footer from '@/shared/footer/Footer';
 import React from 'react';
 import { Outlet } from 'react-router-dom';
 
@@ -13,6 +14,7 @@ const MainLayout = () => {
                 <MobileNav/>
             </div>
             <Outlet />
+            <Footer/>
         </div>
     );
 };

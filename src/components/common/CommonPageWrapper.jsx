@@ -2,7 +2,7 @@ import React from 'react';
 
 const CommonPageWrapper = ({children}) => {
     return (
-        <div className='flex flex-col gap-20'>
+        <div className='space-y-32'>
             {children}
         </div>
     );
