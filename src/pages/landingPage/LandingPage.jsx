@@ -4,10 +4,12 @@ import Banner from '@/components/landingPage/Banner';
 import Why from '@/components/landingPage/Why';
 import Subscription from '@/components/landingPage/Subscription';
 import EmpowerCard from '@/components/common/EmpowerCard';
+import { ScrollRestoration } from 'react-router-dom';
 
 const LandingPage = () => {
     return (
         <CommonPageWrapper>
+            <ScrollRestoration/>
             <div className="">
                 <Banner />
             </div>

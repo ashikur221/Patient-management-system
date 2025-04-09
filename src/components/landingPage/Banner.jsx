@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import CommonBtn from "../common/CommonBtn";
 import CommonTitle from "../common/CommonTitle";
 import logo from "@/assets/images/banner2.png"
@@ -44,9 +45,11 @@ const Banner = () => {
                             <p className="text-gray-500 text-[12px] lg:text-[24px] md:w-10/12">
                                 Dodoc – Stay Organized, Stay Focused  and Efficient — streamlining your clinic’s workflow, tracking patient progress,  and managing tasks with ease.
                             </p>
-                            <CommonBtn className="px-12 py-2 bg-primary text-white mt-5">
-                                Learn More
-                            </CommonBtn>
+                            <Link to={'/faq'}>
+                                <CommonBtn className="px-12 py-2 bg-primary text-white mt-5">
+                                    Learn More
+                                </CommonBtn>
+                            </Link>
                         </div>
                     </div>
 

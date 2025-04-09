@@ -13,10 +13,12 @@ import img8 from '@/assets/images/about6.png';
 import img9 from '@/assets/images/about7.png';
 import CommonPageWrapper from '@/components/common/CommonPageWrapper';
 import EmpowerCard from '@/components/common/EmpowerCard';
+import { ScrollRestoration } from 'react-router-dom';
 
 const About = () => {
     return (
         <div className='-mt-32'>
+            <ScrollRestoration/>
             <CommonBanner
                 title={'About'}
                 breadcrumb={'Home > About'}

@@ -1,6 +1,7 @@
 import React from 'react';
 import SecondTitle from './SecondTitle';
 import CommonBtn from './CommonBtn';
+import { Link } from 'react-router-dom';
 
 const PriceCard = ({
     title,
@@ -29,9 +30,11 @@ const PriceCard = ({
             </ul>
 
             <div className="flex justify-center">
-                <CommonBtn className={btnStyle}>
-                    {buttonText}
-                </CommonBtn>
+                <Link to={'/signup'}>
+                    <CommonBtn className={btnStyle}>
+                        {buttonText}
+                    </CommonBtn>
+                </Link>
             </div>
         </div>
     );
