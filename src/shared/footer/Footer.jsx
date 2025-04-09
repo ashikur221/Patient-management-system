@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import logo from '@/assets/images/DoDoc.png';
 import { CiSearch } from 'react-icons/ci';
 import CommonBtn from '@/components/common/CommonBtn';
@@ -14,7 +14,9 @@ const Footer = () => {
       <div className="  ">
         <div className=" py-4 flex items-center justify-between gap-4">
           <div className="">
-            <img src={logo} alt="" />
+            <Link to={'/'}>
+              <img src={logo} alt="" />
+            </Link>
           </div>
           <div className="hidden md:block">
             <ul className='text-black flex gap-2 lg:gap-5'>
@@ -24,7 +26,7 @@ const Footer = () => {
             </ul>
           </div>
           <div className="text-white flex gap-3">
-           
+
 
             <div className="border-2 rounded-full p-2 ">
               <FaLinkedin className='text-blue-500' />
