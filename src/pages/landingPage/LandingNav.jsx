@@ -9,7 +9,7 @@ const LandingNav = () => {
     }
     return (
         <div>
-            <div className="my-5">
+            <div className="my-5 w-11/12 mx-auto">
                 <div className=" py-4 flex items-center justify-between gap-4">
                     <div className="">
                         <img src={logo} alt="" />
@@ -23,7 +23,6 @@ const LandingNav = () => {
                         </ul>
                     </div>
                     <div className="text-white flex gap-3">
-                        <button className='flex items-center gap-1'>Search<CiSearch /></button>
                         <CommonBtn className='py-2 bg-white  px-6 text-primary font-semibold border-primary'>
                             Sign In
                         </CommonBtn>

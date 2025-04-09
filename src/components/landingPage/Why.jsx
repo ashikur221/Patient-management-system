@@ -11,9 +11,9 @@ import CommonBtn from '../common/CommonBtn';
 import { Link } from 'react-router-dom';
 const Why = () => {
     return (
-        <>
+        <div className=' space-y-10 md:space-y-24'>
             {/* section Heading  */}
-            <div className='flex flex-col items-center '>
+            <div className='flex flex-col items-center  pb-4 md:pb-10'>
                 <CommonTitle className="text-white">
                     Why Choose Dodoc
                 </CommonTitle>
@@ -53,7 +53,7 @@ const Why = () => {
             </Link>
 
 
-        </>
+        </div>
     );
 };
 

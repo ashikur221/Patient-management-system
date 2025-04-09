@@ -16,7 +16,7 @@ const CommonSection = ({ title, description, img, reverse = false, btn = false }
                 </CommonDescription>
                 {
                     btn &&
-                    <Link to={'/faq'}>
+                    <Link className='flex justify-center md:justify-start' to={'/faq'}>
                         <CommonBtn className="px-12 py-2 bg-primary text-white mt-5">
                             Learn More
                         </CommonBtn>
