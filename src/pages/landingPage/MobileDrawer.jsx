@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { IoMdClose, IoMdMenu } from 'react-icons/io';
 import logo from '@/assets/images/DoDoc.png';
 import { Link, NavLink } from 'react-router-dom';
+import CommonBtn from '@/components/common/CommonBtn';
 
 const MobileDrawer = () => {
     const [open, setOpen] = useState(false);
@@ -80,7 +81,7 @@ const MobileDrawer = () => {
                         }
                         onClick={onClose}
                     >
-                      Contact Us
+                        Contact Us
                     </NavLink>
                     <NavLink
                         to={"/faq"}
@@ -95,6 +96,19 @@ const MobileDrawer = () => {
 
 
                 </nav>
+
+                <div className="text-white flex gap-3">
+                    <Link to={'/signin'}>
+                        <CommonBtn className='py-2 bg-white  px-6 text-primary font-semibold border-primary'>
+                            Sign In
+                        </CommonBtn>
+                    </Link>
+                    <Link to={'/signup'}>
+                        <CommonBtn className='py-2  px-10 text-white border-2 bg-primary border-primary'>
+                            Join
+                        </CommonBtn>
+                    </Link>
+                </div>
 
 
 

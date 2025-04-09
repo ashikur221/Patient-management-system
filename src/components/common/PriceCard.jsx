@@ -14,7 +14,7 @@ const PriceCard = ({
     textColor = 'text-gray-500'
 }) => {
     return (
-        <div className={`p-5 rounded-3xl ${cardStyle} space-y-16`}>
+        <div className={`p-5 rounded-3xl ${cardStyle} space-y-4 md:space-y-16`}>
             <div className="">
                 <p className="font-bold text-lg">{title}</p>
 

@@ -9,7 +9,7 @@ const LandingNav = () => {
     }
     return (
         <div>
-            <div className="my-5 w-11/12 mx-auto">
+            <div className="mb-5 w-11/12 mx-auto">
                 <div className=" py-4 flex items-center justify-between gap-4">
                     <div className="">
                         <Link to={'/'}>

@@ -7,11 +7,13 @@ import { FaPhoneAlt, FaPhoneVolume } from 'react-icons/fa';
 import { FaLocationDot } from "react-icons/fa6";
 import FirstTitle from '@/components/common/FirstTitle';
 import ContactForm from '@/components/contact/ContactForm';
+import { ScrollRestoration } from 'react-router-dom';
 
 const Contact = () => {
     return (
         <div>
             <div className='-mt-32'>
+                <ScrollRestoration/>
                 <CommonBanner
                     title={'Contact Us'}
                     breadcrumb={'Home > Contact Us'}
