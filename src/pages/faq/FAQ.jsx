@@ -4,10 +4,12 @@ import CommonTitle from '@/components/common/CommonTitle';
 import EmpowerCard from '@/components/common/EmpowerCard';
 import FirstTitle from '@/components/common/FirstTitle';
 import FaqSection from '@/components/faq/FaqSection';
+import { ScrollRestoration } from 'react-router-dom';
 
 const FAQ = () => {
     return (
         <div>
+            <ScrollRestoration/>
             <div className='-mt-32'>
                 <CommonBanner
                     title={'FAQ'}
