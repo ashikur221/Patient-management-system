@@ -21,7 +21,7 @@ const EmpowerCard = () => {
                 </div>
 
                 {/* Right Image */}
-                <div className="w-full md:w-1/2 flex justify-center md:justify-end mt-8 md:-mt-16">
+                <div className=" md:w-1/2 flex justify-center md:justify-end mt-8 md:-mt-16 max-w-xs sm:max-w-md md:max-w-lg h-auto object-contain">
                     <img src={impower} alt="Empower Illustration" className="w-full max-w-xs sm:max-w-md md:max-w-lg" />
                 </div>
             </div>
