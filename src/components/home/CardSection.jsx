@@ -1,5 +1,5 @@
 import { TbPointFilled } from "react-icons/tb";
-import { FaTasks } from "react-icons/fa";
+import { FaCheckCircle, FaRegCircle, FaTasks } from "react-icons/fa";
 import img from '../../assets/images/Frame.png';
 import menu from '../../assets/images/menu.png';
 import { Button } from "../ui/button";
@@ -23,15 +23,17 @@ import { categories } from "@/lib/data/categories";
 import { priorities } from "@/lib/data/priorities";
 import { GridLoader } from "react-spinners";
 import { Link } from "react-router-dom";
+import dayjs from 'dayjs';
 
 const CardSection = () => {
-    const { patients, deletePatient, updateTaskStatus, currentPage, setCurrentPage, fetchedData, isLoading, searchQuery, clearSearch, priorityFilter } = usePatientHook();
+    const { patients, deletePatient, deleteMultiplePatients, updateTaskStatus, currentPage, setCurrentPage, fetchedData, isLoading, searchQuery, clearSearch, priorityFilter } = usePatientHook();
     const [taskStatuses, setTaskStatuses] = useState({});
     const [menuShow, setMenuShow] = useState({});
     const [taskShow, setTaskShow] = useState({});
     // const [currentPage, setCurrentPage] = useState(1);
 
     console.log(searchQuery);
+    const axiosSecure = useAxiosSecure();
 
     const menuRefs = useRef({});
     const taskRefs = useRef({});
@@ -65,26 +67,102 @@ const CardSection = () => {
         updateTaskStatus(patientId, title);
     };
 
+    // Delete related function 
+    const [selectedPatients, setSelectedPatients] = useState([]);
+    const handleSelectAll = () => {
+        if (selectedPatients.length === patients.length) {
+            // Deselect all
+            setSelectedPatients([]);
+        } else {
+            // Select all
+            const allIds = patients.map((patient) => patient.id);
+            setSelectedPatients(allIds);
+        }
+    };
+
+    const togglePatient = (id) => {
+        setSelectedPatients((prev) =>
+            prev.includes(id)
+                ? prev.filter((pid) => pid !== id) // Deselect
+                : [...prev, id]                    // Select
+        );
+    };
+
+    const handleDelete = async(patientIds)=>{
+        const payload = { ids: patientIds };
+
+
+        try {
+            deleteMultiplePatients(payload);
+            setSelectedPatients([]);
+        } catch (error) {
+            console.log(error)
+        }
+
+        
+    }
+    console.log(selectedPatients)
+
 
     return (
         <div>
-            {patients?.length > 0 && <TabSection />}
+
+
+
+            {patients?.length > 0 && <>
+
+                <TabSection />
+                <div className="flex justify-end">
+                    <button
+                        onClick={handleSelectAll}
+                        className={`border my-7 py-2 px-4 rounded flex items-center gap-2 ${selectedPatients.length > 0
+                            ? 'bg-primary text-white'
+                            : 'bg-secondary text-black'
+                            }`}
+                    >
+                        {selectedPatients.length > 0 ? (
+                            <>
+                                <FaCheckCircle className="text-green-500 text-lg" />
+                                Selected
+                            </>
+                        ) : (
+                            <>
+                                <FaRegCircle className="text-black text-lg" />
+                                Select All
+                            </>
+                        )}
+                    </button>
+
+                    {
+                        selectedPatients?.length > 0 &&
+                        <button onClick={()=>handleDelete(selectedPatients)} className="border my-7 py-2 px-4 rounded flex items-center gap-2 ml-4 text-white bg-red-500">Delete</button>
+                    }
+                </div>
+            </>}
+
 
             {/* Card Section */}
             {patients?.length > 0 ? (
                 <>
                     <div className="grid lg:grid-cols-3 gap-5">
-                        {patients.map((item) => {
+                        {patients?.map((item) => {
                             const completedTasks = item.tasks?.filter((item) => item?.status == 'done')?.length;
                             const totalTasks = item.tasks?.length;
                             const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
-
+                            const formattedDate = dayjs(item.created_at).format('MMM D, YYYY');
                             const selectedCategory = categories.find((category) => category.id == item?.category_id);
                             const selectedPriority = priorities.find((priority) => priority.id == item?.priority_id);
-
+                            const isSelected = selectedPatients.includes(item.id);
                             return (
                                 <div key={item.id} className="h-full">
-                                    <div className="bg-[#f7f7f7] border border-red-100 shadow-sm p-4 rounded-2xl h-full flex flex-col">
+                                    <div
+                                        onClick={() => {
+                                            if (selectedPatients.length > 0) {
+                                                togglePatient(item.id);
+                                            }
+                                        }}
+                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
+                                            }`}>
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
                                             <div className="flex items-center gap-2">
@@ -186,7 +264,7 @@ const CardSection = () => {
                                             <div className="flex items-center justify-between">
                                                 <p className="flex text-gray-500 items-center gap-2">
                                                     <HiOutlineCalendarDateRange className="text-xl" />
-                                                    Sep 13, 2025
+                                                    {formattedDate}
                                                 </p>
                                                 <div className="flex gap-4">
                                                     <p className="">
