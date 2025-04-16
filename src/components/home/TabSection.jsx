@@ -8,7 +8,7 @@ const TabSection = () => {
     const [activeButton, setActiveButton] = useState(null); // Track the active button ID
 
     return (
-        <div>
+        <div className='flex justify-between'>
             <div className="flex flex-wrap py-5">
                 {/* "All" Button */}
                 <button
@@ -41,6 +41,7 @@ const TabSection = () => {
                     </button>
                 ))}
             </div>
+
         </div>
     );
 };

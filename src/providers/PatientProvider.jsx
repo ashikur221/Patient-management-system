@@ -60,6 +60,38 @@ const PatientProvider = ({ children }) => {
         }
     };
 
+
+    const deleteMultiplePatients = async (payload) => {
+        const toastId = toast.loading('Removing Patients...');
+        try {
+            const res = await axiosSecure.post(`/patient-information/multiple/delete`, payload);
+            if (res) {
+                // Remove all patients whose _id is in the payload.ids array
+                setPatients((prevPatients) =>
+                    prevPatients.filter(patient => !payload.ids.includes(patient.id))
+                );
+
+                queryClient.invalidateQueries(['statistics']);
+                toast.update(toastId, {
+                    render: 'Deleted successfully',
+                    type: 'success',
+                    isLoading: false,
+                    autoClose: 3000,
+                });
+            }
+        } catch (error) {
+            console.error(error);
+            toast.update(toastId, {
+                render: 'Failed to delete patients',
+                type: 'error',
+                isLoading: false,
+                autoClose: 3000,
+            });
+        }
+    };
+
+
+
     // Function to edit a patient 
     const editPatient = async (id, data) => {
         const toastId = toast.loading('Editing Patient...');
@@ -355,7 +387,7 @@ const PatientProvider = ({ children }) => {
         }
     }
 
-    const data = { patients, setPatients, addPatient, setInitialPatients, statistics, setStatistics, deletePatient, editPatient, updateTaskStatus, taskList, setTaskList, currentPage, setCurrentPage, fetchedData, isLoading, addCustomTask, deleteCustomTask, updateCustomTask, handleSearch, searchQuery, clearSearch, handleFilter, priorityFilter, formRef };
+    const data = { patients, setPatients, addPatient, setInitialPatients, statistics, setStatistics, deletePatient, deleteMultiplePatients, editPatient, updateTaskStatus, taskList, setTaskList, currentPage, setCurrentPage, fetchedData, isLoading, addCustomTask, deleteCustomTask, updateCustomTask, handleSearch, searchQuery, clearSearch, handleFilter, priorityFilter, formRef };
     return (
         <PatientContext.Provider value={data}>
             {children}
