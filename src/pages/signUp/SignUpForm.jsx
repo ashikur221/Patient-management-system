@@ -74,12 +74,12 @@ const SignUpForm = () => {
                 toast.success(res?.data?.message);
                 setTimeout(() => {
                     setItem("email", form.email.value);
-                    navigate('/otp-verify');
+                    navigate('/signin');
                 }, 1000);
             }
 
         } catch (error) {
-            toast.error(error?.response?.data?.error);
+            toast.error(error?.response?.data?.error || "Something went wrong, try again later");
         } finally {
             setLoading(false);
         }
@@ -179,7 +179,7 @@ const SignUpForm = () => {
                     </button>
                 </form>
                 <p className="text-center mt-4 text-xs text-gray-500 py-5">Already have an account?</p>
-                <Link to={'/'}>
+                <Link to={'/signin'}>
                     <button className="w-full mt-2 py-2 border rounded-3xl text-primary font-bold hover:bg-blue-100">
                         Sign In
                     </button>
