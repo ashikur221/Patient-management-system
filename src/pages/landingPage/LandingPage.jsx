@@ -4,12 +4,24 @@ import Banner from '@/components/landingPage/Banner';
 import Why from '@/components/landingPage/Why';
 import Subscription from '@/components/landingPage/Subscription';
 import EmpowerCard from '@/components/common/EmpowerCard';
-import { ScrollRestoration } from 'react-router-dom';
+import { ScrollRestoration, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
 
 const LandingPage = () => {
+
+    const subscriptionRef = useRef(null);
+    const location = useLocation();
+
+    useEffect(() => {
+        if (location.hash === '#subscription' && subscriptionRef.current) {
+            subscriptionRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+    }, [location]);
+
+
     return (
         <CommonPageWrapper>
-            <ScrollRestoration/>
+            <ScrollRestoration />
             <div className="">
                 <Banner />
             </div>
@@ -17,10 +29,10 @@ const LandingPage = () => {
             <div className="">
                 <Why />
             </div>
-            <div className="">
+            <div className="" ref={subscriptionRef} id="subscription">
                 <Subscription />
             </div>
-            <EmpowerCard/>
+            <EmpowerCard />
         </CommonPageWrapper>
     );
 };

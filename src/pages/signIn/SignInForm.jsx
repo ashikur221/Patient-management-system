@@ -9,6 +9,7 @@ import useAxiosPublic from "@/hooks/useAxiosPublic";
 import { toast } from "react-toastify";
 import errorResponse from "@/lib/handleError";
 import { useAuth } from "@/hooks/useAuth";
+import Swal from "sweetalert2";
 
 const SignInForm = () => {
     const { register, handleSubmit, reset, formState: { errors } } = useForm();
@@ -19,6 +20,7 @@ const SignInForm = () => {
     const auth = useAuth();
     const { user, setUser } = auth;
     const navigate = useNavigate();
+    console.log(user?.payment_status)
 
     const onSubmit = async (data) => {
         try {
@@ -36,10 +38,27 @@ const SignInForm = () => {
 
                 setUser(userCredential);
 
-                // navigate 
+                // if (res?.data?.userData?.payment_status == "succeeded") {
+                //     setTimeout(() => {
+                //         navigate("/home")
+                //     })
+
+                // } 
+                // else {
+                //     navigate("/");
+                //     Swal.fire({
+                //         position: "center",
+                //         icon: "error",
+                //         title: "Select a Plan to Continue",
+                //         showConfirmButton: false,
+                //         timer: 1500
+                //       });
+                // }
                 setTimeout(() => {
-                    navigate("/home")
+                    navigate("/")
                 })
+
+
 
             } else {
                 toast.error("Something went wrong")
