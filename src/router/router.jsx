@@ -5,6 +5,8 @@ import Contact from "@/pages/contact/Contact";
 import FAQ from "@/pages/faq/FAQ";
 import Home from "@/pages/home/Home";
 import LandingPage from "@/pages/landingPage/LandingPage";
+import Error from "@/pages/payment/Error";
+import Success from "@/pages/payment/Success";
 import ProfilePage from "@/pages/profile/ProfilePage";
 import UpdatePassword from "@/pages/profile/UpdatePassword";
 import ForgetPassword from "@/pages/resetPassword/ForgetPassword";
@@ -25,6 +27,16 @@ const router = createBrowserRouter([
     path: "/signin",
     element: <SignIn />
   },
+  {
+    path: "/payment-success",
+    element: <Success/>
+  },
+
+  {
+    path: "/payment-failed",
+    element: <Error/>
+  },
+
   {
     path: "/",
     element: <MainLayout/>,

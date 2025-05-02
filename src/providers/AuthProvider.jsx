@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 const AuthProvider = ({ children }) => {
 
 
+
     const [user, setUserState] = useState(() => {
         const storedUser = localStorage.getItem("user");
         return storedUser ? JSON.parse(storedUser) : null;
@@ -59,7 +60,7 @@ const AuthProvider = ({ children }) => {
 
     // Logout function 
 
-    
+
 
     // Sync localStorage with user state 
     useEffect(() => {

@@ -30,6 +30,7 @@
     "react-router-dom": "^7.0.2",
     "react-spinners": "^0.15.0",
     "react-toastify": "^11.0.3",
+    "sweetalert2": "^11.19.1",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7"
   },

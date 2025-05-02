@@ -1,7 +1,11 @@
 import React from 'react';
 import SecondTitle from './SecondTitle';
 import CommonBtn from './CommonBtn';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '@/hooks/useAuth';
+import useAxiosSecure from '@/hooks/useAxiosSecure';
+import { toast } from 'react-toastify';
+import Swal from 'sweetalert2';
 
 const PriceCard = ({
     title,
@@ -11,8 +15,60 @@ const PriceCard = ({
     buttonText = 'Create your listing',
     cardStyle = '',
     btnStyle = '',
-    textColor = 'text-gray-500'
+    textColor = 'text-gray-500',
+    id
 }) => {
+    const { user } = useAuth();
+    const navigate = useNavigate();
+    const axiosSecure = useAxiosSecure();
+
+
+    // const handlePayment = async (id) => {
+    //     if (!user) {
+    //         navigate('/signin');
+    //     } else {
+
+    //         const payload = {
+    //             plan_id: id,
+    //              : `${window.location.origin}/success`,
+    //             cancel_redirect_url: `${window.location.origin}/error`,
+    //         }
+    //         console.log(payload)
+
+    //         try {
+    //             const res = await axiosSecure.post('/subscription/checkout', payload);
+    //             console.log(res)
+    //             toast.success(res?.data?.message)
+    //             // window.location.href = res?.data?.url
+    //         } catch (error) {
+    //             console.log(error);
+    //         }
+    //     }
+    //     console.log('payment', id)
+    // }
+
+
+    const handlePayment = async (id) => {
+        if (!user) {
+            navigate('/signin');
+        } else {
+            const payload = {
+                plan_id: id,
+            }
+
+            try {
+                const res = await axiosSecure.post('/subscription/checkout', payload);
+                console.log(res)
+                if (res) {
+                    toast.success(res?.data?.message)
+                    window.location.href = res?.data?.url
+                }
+            } catch (error) {
+                toast.success(error?.response?.data?.message)
+            }
+        }
+    }
+
     return (
         <div className={`p-5 rounded-3xl ${cardStyle} space-y-4 md:space-y-16`}>
             <div className="">
@@ -23,18 +79,18 @@ const PriceCard = ({
                 {highlight && <p className="text-sm text-gray-700 mb-3">{highlight}</p>}
             </div>
 
-            <ul className={`list-disc list-inside ${textColor} space-y-1 mb-6`}>
+            <ul className={`list-disc list-outside ${textColor} space-y-1 mb-6 pl-5`}>
                 {listData.map((item, index) => (
                     <li key={index} className="text-left">{item}</li>
                 ))}
             </ul>
 
-            <div className="flex justify-center">
-                <Link to={'/signup'}>
-                    <CommonBtn className={btnStyle}>
-                        {buttonText}
-                    </CommonBtn>
-                </Link>
+            <div className="flex justify-center" onClick={() => handlePayment(id)}>
+
+                <CommonBtn className={btnStyle}>
+                    {buttonText}
+                </CommonBtn>
+
             </div>
         </div>
     );
