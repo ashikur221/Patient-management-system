@@ -11,7 +11,8 @@ const PrivateRoute = ({ children }) => {
     // Check if the user is authenticated
 
     // If authenticated, render the children
-    if (user?.status === "active" && user?.payment_status === "succeeded") {
+    // && user?.payment_status === "succeeded"
+    if (user?.status === "active") {
         return children;
     } else {
         Swal.fire({
