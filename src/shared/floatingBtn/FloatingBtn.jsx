@@ -2,7 +2,7 @@ import { IoMdAddCircle } from "react-icons/io";
 import { useState } from 'react';
 import { Flex, Modal } from 'antd';
 import { useForm } from "react-hook-form";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import IconWard from "@/components/icons/IconWard";
 import IconAge from "@/components/icons/IconAge";
 import IconGender from "@/components/icons/IconGender";
@@ -20,6 +20,8 @@ import { TbAlertHexagonFilled } from "react-icons/tb";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import errorResponse from "@/lib/HandleError";
 import { useQuery } from "@tanstack/react-query";
+import Swal from "sweetalert2";
+import { useAuth } from "@/hooks/useAuth";
 
 
 const FloatingBtn = () => {
@@ -35,7 +37,10 @@ const FloatingBtn = () => {
     const { addPatient } = usePatientHook();
     const [loading, setLoading] = useState(false);
     const axiosSecure = useAxiosSecure();
+    const navigate = useNavigate();
+    const { user } = useAuth();
 
+    console.log(user);
 
 
 
@@ -52,7 +57,7 @@ const FloatingBtn = () => {
             if (res) {
                 toast.success(res?.data?.message);
                 addPatient(res?.data?.data);
-                
+
             }
         } catch (error) {
 
@@ -99,6 +104,20 @@ const FloatingBtn = () => {
         setValue("icon", icon); // Set the selected icon in the form state
     };
 
+    const handleNoPayment = () => {
+        Swal.fire({
+            title: "You need to purchase a plan to continue",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Yes"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                navigate('/#subscription');
+            }
+        });
+    }
+
 
 
     return (
@@ -106,7 +125,13 @@ const FloatingBtn = () => {
             <Flex vertical gap="middle" align="flex-start">
 
                 {/* Responsive */}
-                <div type="" onClick={() => setOpenResponsive(true)}>
+                <div type="" onClick={() => {
+                    if (user?.payment_status === "succeeded") {
+                        setOpenResponsive(true)
+                    } else {
+                        handleNoPayment();
+                    }
+                }}>
                     <IoMdAddCircle className="text-6xl lg:text-9xl text-primary cursor-pointer" />
                 </div>
                 <Modal
@@ -187,7 +212,7 @@ const FloatingBtn = () => {
                                             className="w-full px-14 py-2 border text-gray-400 shadow-sm border-gray-300 rounded-xl bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400 appearance-none"
                                         >
                                             <option value="" disabled>
-                                                
+
                                             </option>
                                             <option className="text-black bg-white" value="">Select Gender</option>
                                             <option className="text-black bg-white" value="male">Male</option>
@@ -205,7 +230,7 @@ const FloatingBtn = () => {
                                             <IoMdArrowDropdown /> {/* You can replace this with an actual icon like `AiOutlineDown` from React Icons */}
                                         </div>
                                     </div>
-                                    
+
 
 
 

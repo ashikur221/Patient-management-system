@@ -18,7 +18,7 @@ const PriceCard = ({
     textColor = 'text-gray-500',
     id
 }) => {
-    const { user } = useAuth();
+    const { user, getUserData } = useAuth();
     const navigate = useNavigate();
     const axiosSecure = useAxiosSecure();
 
@@ -62,6 +62,7 @@ const PriceCard = ({
                 if (res) {
                     toast.success(res?.data?.message)
                     window.location.href = res?.data?.url
+                    getUserData();
                 }
             } catch (error) {
                 toast.success(error?.response?.data?.message)
