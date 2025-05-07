@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import CommonBtn from "../common/CommonBtn";
 import CommonTitle from "../common/CommonTitle";
-import logo from "@/assets/images/banner2.png"
+import logo from "@/assets/images/dashboard1.png"
 import frame from "@/assets/images/bgframe.png"
 
 const Banner = () => {

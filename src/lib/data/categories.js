@@ -45,4 +45,5 @@ export const categories = [
         id: 9,
         image: image9
     },
+   
 ]
