@@ -1,6 +1,6 @@
 import CredentialNav from '@/shared/navbar/CredentialNav';
 import SignInForm from './SignInForm';
-import img from '../../assets/images/signIn.png'
+import img from '../../assets/images/signUp.png'
 
 const SignIn = () => {
     return (
