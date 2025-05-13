@@ -57,6 +57,7 @@ const FloatingBtn = () => {
             if (res) {
                 toast.success(res?.data?.message);
                 addPatient(res?.data?.data);
+                setSelectedTasks([]);
 
             }
         } catch (error) {
@@ -162,7 +163,7 @@ const FloatingBtn = () => {
                                 <div className="grid lg:grid-cols-2 gap-4">
                                     <div className="relative">
                                         <input
-                                            type="number"
+                                            type="text"
                                             name="WordNo"
                                             placeholder="Ward No"
                                             {...register("ward_number", { required: true })}
@@ -217,7 +218,7 @@ const FloatingBtn = () => {
                                             <option className="text-black bg-white" value="">Select Gender</option>
                                             <option className="text-black bg-white" value="male">Male</option>
                                             <option className="text-black bg-white" value="female">Female</option>
-                                            <option className="text-black bg-white" value="other">Other</option>
+                                            {/* <option className="text-black bg-white" value="other">Other</option> */}
                                         </select>
 
                                         {/* Left Icon */}

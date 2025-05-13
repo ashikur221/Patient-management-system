@@ -25,6 +25,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "react-toastify";
 import { useState } from "react";
 import { usePatientHook } from "@/hooks/usePatientHook";
+import HoverText from "@/components/common/HoverText";
 
 const Navbar = () => {
   const { user, setUser } = useAuth();
@@ -91,12 +92,13 @@ const Navbar = () => {
         </div>
         <div className="flex justify-center items-center gap-2 ">
           {/* Conditional Rendering for Rewards */}
-          {statistics?.lifetime_total_patient >= 750 ? (
+          {statistics?.lifetime_total_patient >= 500 ? (
             <img src={gold} className="w-12" alt="Gold Stethoscope" />
-          ) : statistics?.lifetime_total_patient >= 150 ? (
+          ) : statistics?.lifetime_total_patient >= 250 ? (
             <img src={silver} className="w-12" alt="Silver Stethoscope" />
           ) : statistics?.lifetime_total_patient >= 50 ? (
-            <img src={bronze} className="w-12" alt="Bronze Stethoscope" />
+            // <img src={bronze} className="w-12" alt="Bronze Stethoscope" />
+            <HoverText image={bronze}/>
           ) : null}
 
           <div className="mt-2">
