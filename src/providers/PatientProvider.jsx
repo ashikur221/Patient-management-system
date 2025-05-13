@@ -285,7 +285,7 @@ const PatientProvider = ({ children }) => {
         enabled: !!user, // Only fetch if `user` is present
     });
 
-    const { data: fetchedData, isLoading } = useQuery({
+    const { data: fetchedData, isLoading, refetch: refetchPatientData } = useQuery({
         queryKey: ["fetchedData", currentPage],
         queryFn: async () => {
             const res = await axiosSecure.get(`/patient-information?page=${currentPage}`);
@@ -387,7 +387,7 @@ const PatientProvider = ({ children }) => {
         }
     }
 
-    const data = { patients, setPatients, addPatient, setInitialPatients, statistics, setStatistics, deletePatient, deleteMultiplePatients, editPatient, updateTaskStatus, taskList, setTaskList, currentPage, setCurrentPage, fetchedData, isLoading, addCustomTask, deleteCustomTask, updateCustomTask, handleSearch, searchQuery, clearSearch, handleFilter, priorityFilter, formRef };
+    const data = { patients, setPatients, refetchPatientData, addPatient, setInitialPatients, statistics, setStatistics, deletePatient, deleteMultiplePatients, editPatient, updateTaskStatus, taskList, setTaskList, currentPage, setCurrentPage, fetchedData, isLoading, addCustomTask, deleteCustomTask, updateCustomTask, handleSearch, searchQuery, clearSearch, handleFilter, priorityFilter, formRef };
     return (
         <PatientContext.Provider value={data}>
             {children}

@@ -6,6 +6,7 @@ import { useAuth } from '@/hooks/useAuth';
 import useAxiosSecure from '@/hooks/useAxiosSecure';
 import { toast } from 'react-toastify';
 import Swal from 'sweetalert2';
+import StudentForm from './StudentForm';
 
 const PriceCard = ({
     title,
@@ -77,7 +78,7 @@ const PriceCard = ({
 
                 <SecondTitle>{price}</SecondTitle>
 
-                {highlight && <p className="text-sm text-gray-700 mb-3">{highlight}</p>}
+                {highlight && <p className="text-sm text-gray-700 mb-3">{highlight}1</p>}
             </div>
 
             <ul className={`list-disc list-outside ${textColor} space-y-1 mb-6 pl-5`}>
@@ -86,13 +87,26 @@ const PriceCard = ({
                 ))}
             </ul>
 
-            <div className="flex justify-center" onClick={() => handlePayment(id)}>
+            {
+                id === 3 ? <div className="flex justify-center ">
 
-                <CommonBtn className={btnStyle}>
-                    {buttonText}
-                </CommonBtn>
+                    <CommonBtn className={btnStyle}>
+                       
+                        <StudentForm title={buttonText} />
+                    </CommonBtn>
+                </div>
+                    :
+                    <div className="flex justify-center" onClick={() => handlePayment(id)}>
 
-            </div>
+                        <CommonBtn className={btnStyle}>
+                             {buttonText}
+                        </CommonBtn>
+
+                    </div>
+            }
+
+
+
         </div>
     );
 };

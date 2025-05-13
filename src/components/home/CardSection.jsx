@@ -1,5 +1,5 @@
 import { TbPointFilled } from "react-icons/tb";
-import { FaCheckCircle, FaRegCircle, FaTasks } from "react-icons/fa";
+import { FaCheckCircle, FaFileMedical, FaRegCircle, FaTasks } from "react-icons/fa";
 import img from '../../assets/images/Frame.png';
 import menu from '../../assets/images/menu.png';
 import { Button } from "../ui/button";
@@ -24,6 +24,8 @@ import { priorities } from "@/lib/data/priorities";
 import { GridLoader } from "react-spinners";
 import { Link } from "react-router-dom";
 import dayjs from 'dayjs';
+import { MdFemale, MdMale } from "react-icons/md";
+import AddTaskComponent2 from "../addTaskComponent/AddTaskComponent2";
 
 const CardSection = () => {
     const { patients, deletePatient, deleteMultiplePatients, updateTaskStatus, currentPage, setCurrentPage, fetchedData, isLoading, searchQuery, clearSearch, priorityFilter } = usePatientHook();
@@ -88,7 +90,7 @@ const CardSection = () => {
         );
     };
 
-    const handleDelete = async(patientIds)=>{
+    const handleDelete = async (patientIds) => {
         const payload = { ids: patientIds };
 
 
@@ -99,7 +101,7 @@ const CardSection = () => {
             console.log(error)
         }
 
-        
+
     }
     console.log(selectedPatients)
 
@@ -135,7 +137,7 @@ const CardSection = () => {
 
                     {
                         selectedPatients?.length > 0 &&
-                        <button onClick={()=>handleDelete(selectedPatients)} className="border my-7 py-2 px-4 rounded flex items-center gap-2 ml-4 text-white bg-red-500">Delete</button>
+                        <button onClick={() => handleDelete(selectedPatients)} className="border my-7 py-2 px-4 rounded flex items-center gap-2 ml-4 text-white bg-red-500">Delete</button>
                     }
                 </div>
             </>}
@@ -171,14 +173,24 @@ const CardSection = () => {
                                                     alt=""
                                                     className="rounded-3xl w-16"
                                                 />
-                                                <p className="font-bold text-xl">{item?.ward_number}</p>
-                                                <p className="text-xl text-gray-500">no ward</p>
+                                                <p className="text-base text-gray-500">Ward no: </p>
+                                                <p className="font-bold text-base">{item?.ward_number}</p>
                                                 <TbPointFilled
                                                     style={{
                                                         color: selectedPriority?.colorCode || "#0000FF",
                                                     }}
                                                     className="text-3xl"
                                                 />
+                                                <div className="flex gap-2 items-center">
+                                                    {
+                                                        item?.gender == "male" ? <div className="flex items-center gap-2"><MdMale className="text-3xl" /> Male</div> : <div className="flex items-center gap-2"><MdFemale className="text-3xl" />Female</div>
+                                                    }
+                                                    {
+                                                        item?.suspected_diagnosis &&
+                                                        <p className="flex items-center gap-2"><FaFileMedical className="text-xl" />{item?.suspected_diagnosis}</p>
+                                                    }
+
+                                                </div>
                                             </div>
                                             <div
                                                 onClick={() => toggleState(item.id, setMenuShow)}
@@ -204,11 +216,11 @@ const CardSection = () => {
                                                     Delete
                                                 </button>
                                                 {/* <button
-                                                onClick={() => toggleState(item.id, setTaskShow)}
-                                                className="bg-white w-full shadow-sm rounded-lg py-2 border"
-                                            >
-                                                Add Task
-                                            </button> */}
+                                                    onClick={() => toggleState(item.id, setTaskShow)}
+                                                    className="bg-white w-full shadow-sm rounded-lg py-2 border"
+                                                >
+                                                    Add Task
+                                                </button> */}
                                             </div>
 
                                             {/* Add Task component modal */}
@@ -219,9 +231,13 @@ const CardSection = () => {
                                                     : "opacity-0 translate-y-5 scale-95 pointer-events-none"
                                                     }`}
                                             >
-                                                <AddTaskComponent toggleTask={() => toggleState(item.id, setTaskShow)} patientId={item.id} />
+                                                {/* <AddTaskComponent toggleTask={() => toggleState(item.id, setTaskShow)} patientId={item.id} /> */}
                                             </div>
+
+
                                         </div>
+
+
 
                                         {/* Task Buttons */}
                                         <div className="py-5 flex flex-wrap gap-2 overflow-y-auto flex-1">
@@ -274,7 +290,7 @@ const CardSection = () => {
                                                         />
                                                     </p>
                                                     <div className="">
-                                                        {/* <FloatingBtn /> */}
+                                                        <AddTaskComponent2 id={item?.id} alreadytasks={item?.tasks} />
                                                     </div>
                                                 </div>
                                             </div>

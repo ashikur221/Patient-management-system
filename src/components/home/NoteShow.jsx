@@ -7,16 +7,17 @@ import IconWhiteFile from '../icons/IconWhiteFile';
 import EditNotes from '../editPatient/EditNotes';
 import ExtraNotes from '../addExtraNotes/ExtraNotes';
 const NoteShow = ({ NoOfNotes, notes }) => {
+    // console.log('notes passed to NoteShow',notes)
     const [openResponsive, setOpenResponsive] = useState(false);
     return (
         <Flex vertical gap="middle" align="flex-start">
 
             {/* Responsive onClick={() => setOpenResponsive(true)} */}
-            <div className='cursor-pointer flex items-center gap-2' type="" >
+            <div onClick={() => setOpenResponsive(true)} className='cursor-pointer flex items-center gap-2' type="" >
                 {NoOfNotes} <IconFile />
             </div>
             <Modal
-                title="Additional note"
+                title="Taken Notes"
                 centered
                 open={openResponsive}
                 onOk={() => setOpenResponsive(false)}
@@ -32,22 +33,31 @@ const NoteShow = ({ NoOfNotes, notes }) => {
                 }}
             >
                 <div className="">
-                    <div className="mt-4 grid grid-cols-2 gap-2">
-                        {notes.map((note, index) => (
-                            <div key={index} className="bg-[#b0d6fe] text-black p-4 rounded-lg mb-2 relative">
-                                <p className="text-sm md:text-xl">{note}</p>
-                                <button
-                                    // onClick={() => handleRemoveNote(index)}
-                                    className="absolute top-1 right-1 text-gray-600 hover:text-red-600"
-                                >
-                                    <TiDelete className="text-xl text-primary" />
-                                </button>
-                            </div>
-                        ))}
+                    {
+                        notes?.length === 0 ?
+                            <p className="text-red-600">No notes found</p>
+                            :
+                            <>
+                                <div className="mt-4 grid grid-cols-2 gap-2">
+                                    {notes?.map((note, index) => (
+                                        <div key={index} className="bg-[#b0d6fe] text-black p-4 rounded-lg mb-2 relative">
+                                            <p className="text-sm md:text-xl">{note}</p>
+                                            <button
+                                                // onClick={() => handleRemoveNote(index)}
+                                                className="absolute top-1 right-1 text-gray-600 hover:text-red-600"
+                                            >
+                                                {/* <TiDelete className="text-xl text-primary" /> */}
+                                            </button>
+                                        </div>
+                                    ))}
 
-                    </div>
+                                </div>
+                            </>
+
+                    }
+
                     <div className=" my-10">
-                        <ExtraNotes/>
+                        {/* <ExtraNotes/> */}
                     </div>
                     {/* <div className="flex justify-end">
                         <button
