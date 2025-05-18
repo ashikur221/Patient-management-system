@@ -167,7 +167,7 @@ const CardSection = () => {
                                             }`}>
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
-                                            <div className="flex items-center gap-2">
+                                            <div className="flex flex-wrap items-center gap-2">
                                                 <img
                                                     src={selectedCategory?.image || Democategory}
                                                     alt=""
@@ -181,7 +181,7 @@ const CardSection = () => {
                                                     }}
                                                     className="text-3xl"
                                                 />
-                                                <div className="flex gap-2 items-center">
+                                                <div className="flex flex-wrap  gap-2 items-center">
                                                     {
                                                         item?.gender == "male" ? <div className="flex items-center gap-2"><MdMale className="text-3xl" /> Male</div> : <div className="flex items-center gap-2"><MdFemale className="text-3xl" />Female</div>
                                                     }
