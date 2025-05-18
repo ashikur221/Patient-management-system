@@ -25,7 +25,6 @@ const Subscription = () => {
         }
     })
 
-    console.log('plans', plans);
     return (
         <div>
             {/* section Heading  */}

@@ -72,7 +72,7 @@ const PriceCard = ({
     }
 
     return (
-        <div className={`p-5 rounded-3xl ${cardStyle} space-y-4 md:space-y-16`}>
+        <div className={`p-5 rounded-3xl ${cardStyle} flex flex-col justify-between`}>
             <div className="">
                 <p className="font-bold text-lg">{title}</p>
 
@@ -87,23 +87,27 @@ const PriceCard = ({
                 ))}
             </ul>
 
-            {
-                id === 3 ? <div className="flex justify-center ">
-
-                    <CommonBtn className={btnStyle}>
-                       
-                        <StudentForm title={buttonText} />
-                    </CommonBtn>
-                </div>
-                    :
-                    <div className="flex justify-center" onClick={() => handlePayment(id)}>
+            <div className="">
+                {
+                    id === 3 ? <div className="flex justify-center ">
 
                         <CommonBtn className={btnStyle}>
-                             {buttonText}
-                        </CommonBtn>
 
+                            <StudentForm title={buttonText} />
+                        </CommonBtn>
                     </div>
-            }
+                        :
+                        <div className="flex justify-center" onClick={() => handlePayment(id)}>
+
+                            <CommonBtn className={btnStyle}>
+                                {buttonText}
+                            </CommonBtn>
+
+                        </div>
+                }
+            </div>
+
+
 
 
 

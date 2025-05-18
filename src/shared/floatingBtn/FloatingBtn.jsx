@@ -61,7 +61,14 @@ const FloatingBtn = () => {
 
             }
         } catch (error) {
-
+            console.log(error)
+            Swal.fire({
+                position: "top-end",
+                icon: "error",
+                title: error?.response?.data?.errors,
+                showConfirmButton: false,
+                timer: 1500
+            });
             const errorMessage = errorResponse(error);
             toast.error(errorMessage);
         } finally {
