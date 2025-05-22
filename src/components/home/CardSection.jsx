@@ -26,15 +26,18 @@ import { Link } from "react-router-dom";
 import dayjs from 'dayjs';
 import { MdFemale, MdMale } from "react-icons/md";
 import AddTaskComponent2 from "../addTaskComponent/AddTaskComponent2";
+import IconAge from "../icons/IconAge";
+import { FaPerson } from "react-icons/fa6";
 
 const CardSection = () => {
     const { patients, deletePatient, deleteMultiplePatients, updateTaskStatus, currentPage, setCurrentPage, fetchedData, isLoading, searchQuery, clearSearch, priorityFilter } = usePatientHook();
     const [taskStatuses, setTaskStatuses] = useState({});
     const [menuShow, setMenuShow] = useState({});
     const [taskShow, setTaskShow] = useState({});
+    // console.log(patients)
     // const [currentPage, setCurrentPage] = useState(1);
 
-    console.log(searchQuery);
+    // console.log(searchQuery);
     const axiosSecure = useAxiosSecure();
 
     const menuRefs = useRef({});
@@ -103,7 +106,7 @@ const CardSection = () => {
 
 
     }
-    console.log(selectedPatients)
+    // console.log(selectedPatients)
 
 
     return (
@@ -156,14 +159,14 @@ const CardSection = () => {
                             const selectedPriority = priorities.find((priority) => priority.id == item?.priority_id);
                             const isSelected = selectedPatients.includes(item.id);
                             return (
-                                <div key={item.id} className="h-full">
+                                <div key={item.id} className={`h-full `}>
                                     <div
                                         onClick={() => {
                                             if (selectedPatients.length > 0) {
                                                 togglePatient(item.id);
                                             }
                                         }}
-                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
+                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full ${progress === 100 ? 'bg-green-300 ' : ''} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
                                             }`}>
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
@@ -182,13 +185,22 @@ const CardSection = () => {
                                                     className="text-3xl"
                                                 />
                                                 <div className="flex flex-wrap  gap-2 items-center">
+
                                                     {
-                                                        item?.gender == "male" ? <div className="flex items-center gap-2"><MdMale className="text-3xl" /> Male</div> : <div className="flex items-center gap-2"><MdFemale className="text-3xl" />Female</div>
+                                                        item?.patient_age &&
+                                                        <p className="flex items-center gap-2"><span className="font-bold">Age:</span>{item?.patient_age}</p>
+                                                    }
+
+                                                    {
+                                                        item?.gender == "male" ? <div className="flex items-center gap-2"><MdMale className="text-3xl" /> Male</div> : <div className="flex items-center gap-2"><span className="font-bold">Gender:</span><MdFemale className="text-3xl" />Female</div>
                                                     }
                                                     {
                                                         item?.suspected_diagnosis &&
-                                                        <p className="flex items-center gap-2"><FaFileMedical className="text-xl" />{item?.suspected_diagnosis}</p>
+                                                        <p className="flex items-center gap-2"><span className="font-bold">Diagnosis:</span><FaFileMedical className="text-xl" />{item?.suspected_diagnosis}</p>
                                                     }
+
+
+
 
                                                 </div>
                                             </div>
