@@ -121,7 +121,7 @@ const StudentForm = ({ title }) => {
             >
                 {title}
             </div>
-
+  
             <Modal
                 title="Student Verification Form"
                 centered

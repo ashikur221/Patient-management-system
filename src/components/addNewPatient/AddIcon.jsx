@@ -7,7 +7,7 @@ import { categories } from '@/lib/data/categories';
 const AddIcon = ({ watch, show, setShow, handleIconSelect }) => {
 
     const selectedIcon = watch("icon"); // Watch the selected icon from the form state
-    
+
 
     // Ref for the modal 
     const modalRef = useRef(null);
@@ -43,7 +43,7 @@ const AddIcon = ({ watch, show, setShow, handleIconSelect }) => {
                                     <img src={selectedIcon.image} alt="" />
                                 </div>
                             ) : (
-                                <div >
+                                <div>
                                     <div className=" mx-auto ml-3">
                                         <IconPatient />
                                     </div>
@@ -76,7 +76,11 @@ const AddIcon = ({ watch, show, setShow, handleIconSelect }) => {
                         {categories.map((icon) => (
                             <div
                                 key={icon.id}
-                                onClick={() => handleIconSelect(icon)}
+                                onClick={() => {
+                                    handleIconSelect(icon)
+                                    setShow(false);
+                                }
+                                }
                                 className={`w-16 h-16 flex items-center justify-center cursor-pointer rounded-full ${selectedIcon?.id === icon.id ? 'bg-blue-600' : 'bg-gray-200'
                                     }`}
                             >

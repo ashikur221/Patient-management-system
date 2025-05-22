@@ -40,7 +40,7 @@ const FloatingBtn = () => {
     const navigate = useNavigate();
     const { user } = useAuth();
 
-    console.log(user);
+    // console.log(user);
 
 
 

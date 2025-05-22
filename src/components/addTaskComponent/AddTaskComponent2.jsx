@@ -10,35 +10,26 @@ import { useForm } from 'react-hook-form';
 import { usePatientHook } from '@/hooks/usePatientHook';
 import { IconAddTask } from '../icons/IconPackages';
 
-
 const AddTaskComponent2 = ({ id, alreadytasks }) => {
     const [openResponsive, setOpenResponsive] = useState(false);
     const [dropdown, setDropdown] = useState(false);
     const [custom, setCustom] = useState(false);
     const [customInput, setCustomInput] = useState('');
-    const [selectedTasks, setSelectedTasks] = useState(alreadytasks ? alreadytasks : []);
+    const [selectedTasks, setSelectedTasks] = useState(alreadytasks ? [...alreadytasks] : []);
     const [loading, setLoading] = useState(false);
     const axiosSecure = useAxiosSecure();
     const { control, register, handleSubmit, reset, setValue, watch, formState: { errors } } = useForm();
     const { refetchPatientData } = usePatientHook();
 
-    console.log(alreadytasks)
-
     const handleTaskChange = (task) => {
-        // Check if the task is already selected
         const isSelected = selectedTasks.some((t) => t.title === task.title);
 
         if (isSelected) {
-            // If the task is already selected, remove it
             setSelectedTasks(selectedTasks.filter((t) => t.title !== task.title));
         } else {
-            // If the task is not selected, add it
             setSelectedTasks([...selectedTasks, task]);
         }
     };
-
-    console.log(id);
-
 
     const handleTaskRemove = (index) => {
         const updatedTasks = selectedTasks.filter((_, i) => i !== index);
@@ -46,35 +37,33 @@ const AddTaskComponent2 = ({ id, alreadytasks }) => {
     }
 
     const onSubmit = async (data) => {
-
-        console.log(data);
-        const payload = { tasks: selectedTasks }
-        console.log(payload);
+        const payload = { tasks: selectedTasks };
         try {
             setLoading(true);
             const res = await axiosSecure.put(`/patient-information/${id}`, payload);
-            console.log(res);
             if (res) {
                 toast.success(res?.data?.message);
-                setSelectedTasks([]);
+                // Don't reset selectedTasks here - keep the current selections
                 refetchPatientData();
-
             }
         } catch (error) {
-
             const errorMessage = errorResponse(error);
             toast.error(errorMessage);
         } finally {
             setLoading(false);
         }
         setOpenResponsive(false);
+    };
 
+    // Reset the form when modal is closed
+    const handleModalClose = () => {
+        // When closing, reset to the current alreadytasks (if any)
+        setSelectedTasks(alreadytasks ? [...alreadytasks] : []);
+        setOpenResponsive(false);
     };
 
     return (
         <Flex vertical gap="middle" align="flex-start">
-
-            {/* Responsive onClick={() => setOpenResponsive(true)} */}
             <div onClick={() => setOpenResponsive(true)} className='cursor-pointer flex items-center gap-2' type="" >
                 <IconAddTask />
             </div>
@@ -82,8 +71,8 @@ const AddTaskComponent2 = ({ id, alreadytasks }) => {
                 title="Taken Notes"
                 centered
                 open={openResponsive}
-                onOk={() => setOpenResponsive(false)}
-                onCancel={() => setOpenResponsive(false)}
+                onOk={handleModalClose}
+                onCancel={handleModalClose}
                 footer={null}
                 width={{
                     xs: '90%',
@@ -96,7 +85,18 @@ const AddTaskComponent2 = ({ id, alreadytasks }) => {
             >
                 <form action="" onSubmit={handleSubmit(onSubmit)}>
                     <div className="">
-                        <AddTask dropdown={dropdown} setDropdown={setDropdown} taskArrays={tasks} custom={custom} setCustom={setCustom} customInput={customInput} setCustomInput={setCustomInput} handleTaskChange={handleTaskChange} selectedTasks={selectedTasks} handleTaskRemove={handleTaskRemove} />
+                        <AddTask 
+                            dropdown={dropdown} 
+                            setDropdown={setDropdown} 
+                            taskArrays={tasks} 
+                            custom={custom} 
+                            setCustom={setCustom} 
+                            customInput={customInput} 
+                            setCustomInput={setCustomInput} 
+                            handleTaskChange={handleTaskChange} 
+                            selectedTasks={selectedTasks} 
+                            handleTaskRemove={handleTaskRemove} 
+                        />
                     </div>
                     <div className="flex justify-end gap-5 mt-5">
                         <button
