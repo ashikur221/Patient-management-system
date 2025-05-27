@@ -167,7 +167,7 @@ const CardSection = () => {
                                                 togglePatient(item.id);
                                             }
                                         }}
-                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full ${progress  >= 95 ? 'bg-[#48f048]' : ''} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
+                                        className={` border  shadow-sm p-4 rounded-2xl h-full ${progress  >= 95 ? 'bg-[#42f842]' : 'bg-[#f7f7f7]'} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
                                             }`}>
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
