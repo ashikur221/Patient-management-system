@@ -150,7 +150,7 @@ const CardSection = () => {
             {patients?.length > 0 ? (
                 <>
                     <div className="grid lg:grid-cols-3 gap-5">
-                        {patients?.map((item) => {
+                        {[...patients].reverse()?.map((item) => {
                             const completedTasks = item.tasks?.filter((item) => item?.status == 'done')?.length;
                             const totalTasks = item.tasks?.length;
                             const progress = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
@@ -160,13 +160,14 @@ const CardSection = () => {
                             const isSelected = selectedPatients.includes(item.id);
                             return (
                                 <div key={item.id} className={`h-full `}>
+                                    
                                     <div
                                         onClick={() => {
                                             if (selectedPatients.length > 0) {
                                                 togglePatient(item.id);
                                             }
                                         }}
-                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full ${progress === 100 ? 'bg-green-400 ' : ''} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
+                                        className={`bg-[#f7f7f7] border  shadow-sm p-4 rounded-2xl h-full ${progress  >= 95 ? 'bg-[#48f048]' : ''} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
                                             }`}>
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
