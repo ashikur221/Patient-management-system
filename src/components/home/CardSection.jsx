@@ -158,17 +158,24 @@ const CardSection = () => {
                             const selectedCategory = categories.find((category) => category.id == item?.category_id);
                             const selectedPriority = priorities.find((priority) => priority.id == item?.priority_id);
                             const isSelected = selectedPatients.includes(item.id);
+
+                            const backgroundClass = isSelected
+                                ? 'bg-secondary'
+                                : progress >= 95
+                                    ? 'bg-[#42f842]'
+                                    : 'bg-[#f7f7f7]';
                             return (
                                 <div key={item.id} className={`h-full `}>
-                                    
+
                                     <div
                                         onClick={() => {
                                             if (selectedPatients.length > 0) {
                                                 togglePatient(item.id);
                                             }
                                         }}
-                                        className={` border  shadow-sm p-4 rounded-2xl h-full ${progress  >= 95 ? 'bg-[#42f842]' : 'bg-[#f7f7f7]'} flex flex-col ${isSelected ? 'border-primary bg-secondary' : 'border-gray-300 bg-white'
-                                            }`}>
+                                        className={`border shadow-sm p-4 rounded-2xl h-full ${backgroundClass} flex flex-col ${isSelected ? 'border-primary' : 'border-gray-300'}`}
+
+                                    >
                                         {/* Header */}
                                         <div className="flex justify-between border-b-2 pb-4 relative">
                                             <div className="flex flex-wrap items-center gap-2">
