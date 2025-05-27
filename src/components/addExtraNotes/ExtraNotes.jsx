@@ -1,11 +1,20 @@
 import { useState } from 'react';
 import IconWhiteFile from '../icons/IconWhiteFile';
 import { TiDelete } from 'react-icons/ti';
+import useAxiosSecure from '@/hooks/useAxiosSecure';
+import { usePatientHook } from '@/hooks/usePatientHook';
+import { toast } from 'react-toastify';
+import errorResponse from '@/lib/HandleError';
+import { set } from 'react-hook-form';
 
-const ExtraNotes = () => {
+const ExtraNotes = ({ id, alreadyNotes, setOpenResponsive }) => {
     // all states 
     const [noteText, setNoteText] = useState('');
     const [notes, setNotes] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const axiosSecure = useAxiosSecure();
+    const { refetchPatientData } = usePatientHook();
+
 
 
     // all functions 
@@ -20,6 +29,33 @@ const ExtraNotes = () => {
         const updatedNotes = notes.filter((_, i) => i !== index);
         setNotes(updatedNotes);
     };
+
+
+    const handleSubmit = async () => {
+
+        const result = [...notes, ...alreadyNotes];
+        const payload = { notes: result }
+        console.log(payload);
+        console.log('patient id', id);
+        try {
+            setLoading(true);
+            const res = await axiosSecure.put(`/patient-information/${id}`, payload);
+            if (res) {
+                toast.success(res?.data?.message);
+                // Don't reset selectedTasks here - keep the current selections
+                refetchPatientData();
+                setNotes([]);
+                setOpenResponsive(false);
+            }
+        } catch (error) {
+            const errorMessage = errorResponse(error);
+            toast.error(errorMessage);
+        } finally {
+            setLoading(false);
+        }
+
+    }
+
     return (
         <div>
             <div>
@@ -59,6 +95,16 @@ const ExtraNotes = () => {
                     </button>
                 </div>
 
+                <div className="flex  justify-center">
+                    <button
+                        type="button"
+
+                        onClick={handleSubmit}
+                        className=" bg-[#007cfb] text-white rounded-3xl hover:bg-blue-700 flex items-center gap-2 text-[15px] py-2 px-8  "
+                    >
+                       {loading ? 'Saving...' : 'Save'}
+                    </button>
+                </div>
 
             </div>
         </div>

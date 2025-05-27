@@ -6,7 +6,7 @@ import { TiDelete } from 'react-icons/ti';
 import IconWhiteFile from '../icons/IconWhiteFile';
 import EditNotes from '../editPatient/EditNotes';
 import ExtraNotes from '../addExtraNotes/ExtraNotes';
-const NoteShow = ({ NoOfNotes, notes }) => {
+const NoteShow = ({ NoOfNotes, notes, id }) => {
     // console.log('notes passed to NoteShow',notes)
     const [openResponsive, setOpenResponsive] = useState(false);
     return (
@@ -57,7 +57,7 @@ const NoteShow = ({ NoOfNotes, notes }) => {
                     }
 
                     <div className=" my-10">
-                        {/* <ExtraNotes/> */}
+                        <ExtraNotes id={id} alreadyNotes={notes} setOpenResponsive={setOpenResponsive} />
                     </div>
                     {/* <div className="flex justify-end">
                         <button

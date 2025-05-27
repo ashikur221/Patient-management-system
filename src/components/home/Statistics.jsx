@@ -2,10 +2,12 @@ import { useAuth } from "@/hooks/useAuth";
 import useAxiosSecure from "@/hooks/useAxiosSecure";
 import { usePatientHook } from "@/hooks/usePatientHook";
 import { useQuery } from "@tanstack/react-query";
+import TaskHover from "../common/TaskHover";
 
 const Statistics = () => {
     const {user}=useAuth();
     const {statistics} = usePatientHook();
+    console.log('statistics', statistics);
     return (
         <div>
             <div className="lg:flex justify-between pt-10 pb-5 border-b">
@@ -23,10 +25,8 @@ const Statistics = () => {
                         <p className="text-2xl w-1/2">Total Patients</p>
                     </div>
 
-                    <div className="border bg-secondary hover:bg-primary hover:text-secondary text-primary  px-4 py-4  rounded-2xl flex items-center transition-all ease-in-out gap-3 duration-300">
-                        <p className="text-6xl font-bold">{statistics?.pending_task}</p>
-                        <p className="text-2xl w-1/2">Pending Task</p>
-                    </div>
+                    
+                    <TaskHover statistics={statistics}/>
 
                     {/* <div className="border bg-secondary text-primary p-4 rounded-2xl flex items-center hover:bg-primary hover:text-secondary transition-all ease-in-out duration-300">
                         <p className="text-6xl w-1/2 font-bold">04</p>

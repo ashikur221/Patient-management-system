@@ -297,6 +297,7 @@ const CardSection = () => {
                                                 <div className="flex gap-4">
                                                     <p className="">
                                                         <NoteShow
+                                                            id={item?.id}
                                                             NoOfNotes={item?.notes?.length}
                                                             notes={item?.notes}
                                                         />

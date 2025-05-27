@@ -93,12 +93,16 @@ const Navbar = () => {
         <div className="flex justify-center items-center gap-2 ">
           {/* Conditional Rendering for Rewards */}
           {statistics?.lifetime_total_patient >= 500 ? (
-            <img src={gold} className="w-12" alt="Gold Stethoscope" />
+            // <img src={gold} className="w-12" alt="Gold Stethoscope" />
+            <HoverText image={gold} />
+
           ) : statistics?.lifetime_total_patient >= 250 ? (
-            <img src={silver} className="w-12" alt="Silver Stethoscope" />
+            // <img src={silver} className="w-12" alt="Silver Stethoscope" />
+            <HoverText image={silver} />
+
           ) : statistics?.lifetime_total_patient >= 50 ? (
             // <img src={bronze} className="w-12" alt="Bronze Stethoscope" />
-            <HoverText image={bronze}/>
+            <HoverText image={bronze} />
           ) : null}
 
           <div className="mt-2">
