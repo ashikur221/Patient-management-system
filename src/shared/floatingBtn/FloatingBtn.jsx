@@ -58,7 +58,7 @@ const FloatingBtn = () => {
                 toast.success(res?.data?.message);
                 addPatient(res?.data?.data);
                 setSelectedTasks([]);
-
+                setNotes([]);
             }
         } catch (error) {
             console.log(error)
@@ -173,12 +173,15 @@ const FloatingBtn = () => {
                                             type="text"
                                             name="WordNo"
                                             placeholder="Ward No"
-                                            {...register("ward_number", { required: true })}
+                                            {...register("ward_number", {
+                                                required: "Ward number is required",
+                                            })}
                                             className="w-full px-14 py-2 border border-gray-300 shadow-sm rounded-xl bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
                                         />
                                         <div className="absolute top-1 left-3 text-lg">
                                             <IconWard />
                                         </div>
+                                        {errors.ward_number && <p className="text-red-500 text-xs mt-1">{errors.ward_number.message}</p>}
                                     </div>
 
                                     {/* age  */}

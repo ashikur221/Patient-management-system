@@ -162,7 +162,7 @@ const CardSection = () => {
                             const backgroundClass = isSelected
                                 ? 'bg-secondary'
                                 : progress >= 95
-                                    ? 'bg-[#42f842]'
+                                    ? 'bg-[#94fc94]'
                                     : 'bg-[#f7f7f7]';
                             return (
                                 <div key={item.id} className={`h-full `}>
