@@ -9,6 +9,7 @@ import { CiSearch } from "react-icons/ci";
 import silver from '@/assets/images/reward/silver.png';
 import bronze from '@/assets/images/reward/bronze.png';
 import gold from '@/assets/images/reward/gold.png';
+import platinum from '@/assets/images/reward/platinum.png';
 
 import {
   DropdownMenu,
@@ -32,6 +33,15 @@ const Navbar = () => {
   const axiosSecure = useAxiosSecure();
   const navigate = useNavigate();
   const { statistics, setPatients, setStatistics, handleSearch, formRef } = usePatientHook();
+
+  const awards = [
+    { level: "Platinum", threshold: 1000, image: platinum },
+    { level: "Gold", threshold: 500, image: gold },
+    { level: "Silver", threshold: 250, image: silver },
+    { level: "Bronze", threshold: 50, image: bronze },
+  ];
+
+  const unlockedAward = awards.find(award => statistics?.lifetime_total_patient >= award.threshold);
 
   const logOutMutation = useMutation({
     mutationFn: async () => {
@@ -92,18 +102,24 @@ const Navbar = () => {
         </div>
         <div className="flex justify-center items-center gap-2 ">
           {/* Conditional Rendering for Rewards */}
-          {statistics?.lifetime_total_patient >= 500 ? (
-            // <img src={gold} className="w-12" alt="Gold Stethoscope" />
-            <HoverText image={gold} />
-
-          ) : statistics?.lifetime_total_patient >= 250 ? (
-            // <img src={silver} className="w-12" alt="Silver Stethoscope" />
-            <HoverText image={silver} />
-
-          ) : statistics?.lifetime_total_patient >= 50 ? (
-            // <img src={bronze} className="w-12" alt="Bronze Stethoscope" />
-            <HoverText image={bronze} />
-          ) : null}
+          <div className="flex justify-center items-center gap-2">
+            {awards.map((award, index) => {
+              const unlocked = statistics?.lifetime_total_patient >= award.threshold;
+              return (
+                <div key={index} className="relative group">
+                  {/* <img
+                    src={award.image}
+                    alt={award.level}
+                    className={`w-10 h-10 ${unlocked ? '' : 'grayscale opacity-40'}`}
+                  /> */}
+                  <HoverText image={award.image} className={unlocked ? '' : 'grayscale opacity-40'}/>
+                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 text-xs bg-black text-white px-1 rounded opacity-0 group-hover:opacity-100 transition">
+                    {award.level}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
 
           <div className="mt-2">
             <DropdownMenu>

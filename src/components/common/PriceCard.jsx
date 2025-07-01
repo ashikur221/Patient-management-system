@@ -76,9 +76,22 @@ const PriceCard = ({
             <div className="">
                 <p className="font-bold text-lg">{title}</p>
 
+
                 <SecondTitle>{price}</SecondTitle>
 
-                {highlight && <p className="text-sm text-gray-700 mb-3">{highlight}1</p>}
+                {id === 2 && (
+                    <div className='my-4'>
+                        <p
+                            className="inline-block px-2 py-1 text-3xl font-bold text-white bg-red-500 rounded-full mb-3"
+                        >
+
+                            –58%
+                        </p>
+                        <p>(CHF 9.90 × 12 = CHF 118.80 vs. annual CHF 50 → about 58% savings)</p>
+                    </div>
+                )}
+
+                {highlight && <p className="text-sm text-gray-700 mb-3">{highlight}</p>}
             </div>
 
             <ul className={`list-disc list-outside ${textColor} space-y-1 mb-6 pl-5`}>

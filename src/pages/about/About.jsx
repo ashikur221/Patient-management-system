@@ -5,7 +5,15 @@ import FirstTitle from '@/components/common/FirstTitle';
 import img1 from '@/assets/images/about1.png';
 import img2 from '@/assets/images/why2.png';
 import img3 from '@/assets/images/about2.png';
-import img4 from '@/assets/images/why1.png';
+
+
+import keepTrack from '@/assets/images/trackTasks.png';
+import addTask from '@/assets/images/addTask.png';
+import progressBar from '@/assets/images/progressBar.png';
+import addNotes from '@/assets/images/addNotes.png';
+import customizableTask from '@/assets/images/customizableTask.png';
+import Differential from '@/assets/images/Differential.png';
+
 import img5 from '@/assets/images/about3.png';
 import img6 from '@/assets/images/about4.png';
 import img7 from '@/assets/images/about5.png';
@@ -51,7 +59,7 @@ const About = () => {
                     <CommonSection
                         title="Keep Track of All Tasks"
                         description="Dodoc is your to-do list designed specifically for doctors. Say goodbye to paper and pencil! Stay organized and keep track of all your tasks with ease. Dodoc helps you efficiently manage your responsibilities."
-                        img={img4}
+                        img={keepTrack}
 
                     />
 
@@ -59,7 +67,7 @@ const About = () => {
                     <CommonSection
                         title="Add Tasks Easily and Efficiently"
                         description="Dodoc focuses on efficiency in every aspect. Adding tasks is quick and intuitive, ensuring you can effortlessly stay on top of your workload and focus on what really matters - your patients. "
-                        img={img2}
+                        img={addTask}
                         reverse={true}
 
                     />
@@ -67,20 +75,20 @@ const About = () => {
                     <CommonSection
                         title="Progress Bar"
                         description="Stay on track with Dodoc’s progress bar feature. It shows you how far you've come with your tasks and how much is left to complete. Always know where you stand and feel motivated to reach your next milestone."
-                        img={img3}
+                        img={progressBar}
                     />
 
                     <CommonSection
                         title="Add Notes"
                         description="Easily document and track important details about your patients or tasks. With Dodoc, adding notes is quick and intuitive, ensuring all the information you need is always at your fingertips. Stay organized and focused on what's most important, without missing a beat."
-                        img={img5}
+                        img={addNotes}
                         reverse={true}
                     />
 
                     <CommonSection
                         title="Customizable Tasks for Individual Patients"
                         description="Dodoc allows you to add individual tasks specific to each patient, such as calling family members or scheduling follow-up appointments. These tasks can be linked to your templates, ensuring personalized care for each patient while maintaining an efficient workflow."
-                        img={img6}
+                        img={customizableTask}
                     />
 
                     <CommonSection
@@ -99,7 +107,7 @@ const About = () => {
                     <CommonSection
                         title="Track Your Differential Diagnosis"
                         description="Dodoc makes it easy to document and track your differential diagnosis. You can add and update your suspected diagnoses as new information becomes available, helping you stay organized and ready to take the next steps in your patient's care. "
-                        img={img9}
+                        img={Differential}
                         reverse={true}
                     />
                 </div>

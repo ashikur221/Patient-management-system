@@ -4,6 +4,8 @@ import FirstTitle from '../common/FirstTitle';
 import img1 from '@/assets/images/why1.png';
 import img2 from '@/assets/images/why2.png';
 import img3 from '@/assets/images/why3.png';
+import keepTrack from '@/assets/images/trackTasks.png';
+
 import SecondTitle from '../common/SecondTitle';
 import CommonDescription from '../common/CommonDescription';
 import CommonSection from '../common/CommonSection';
@@ -27,7 +29,7 @@ const Why = () => {
             <CommonSection
                 title="Keep Track of All Tasks"
                 description=" Dodoc is your to-do list designed specifically for doctors. Say goodbye to paper and pencil! Stay organized and keep track of all your tasks with ease. Dodoc helps you efficiently manage your responsibilities."
-                img={img1}
+                img={keepTrack}
                 btn={true}
             />
 
@@ -46,7 +48,7 @@ const Why = () => {
                 btn={true}
             />
 
-            <Link className=' flex justify-center' to={'/faq'}>
+            <Link className=' flex justify-center' to={'/about'}>
                 <CommonBtn className=" w-1/3 mx-auto py-2 bg-primary text-white mt-5">
                     Learn More
                 </CommonBtn>

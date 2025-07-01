@@ -31,7 +31,7 @@ const Contact = () => {
                     </div>
                     <div className="space-y-5 md:w-[40%]">
                         {/* Phone */}
-                        <div className="flex gap-4 sm:gap-6 items-start">
+                        {/* <div className="flex gap-4 sm:gap-6 items-start">
                             <div className="bg-primary text-white rounded-full min-w-12 min-h-12 flex justify-center items-center flex-shrink-0">
                                 <FaPhoneAlt />
                             </div>
@@ -39,7 +39,7 @@ const Contact = () => {
                                 <p className="text-gray-500">CALL US FOR INTIMATE SUPPORT</p>
                                 <p className="text-primary font-semibold">666-888-0000</p>
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* Email */}
                         <div className="flex gap-4 sm:gap-6 items-start">
@@ -53,7 +53,7 @@ const Contact = () => {
                         </div>
 
                         {/* Address */}
-                        <div className="flex gap-4 sm:gap-6 items-start">
+                        {/* <div className="flex gap-4 sm:gap-6 items-start">
                             <div className="bg-primary text-white rounded-full min-w-12 min-h-12 flex justify-center items-center flex-shrink-0">
                                 <FaLocationDot />
                             </div>
@@ -63,7 +63,7 @@ const Contact = () => {
                                     123 HealthTech Avenue, Suite 400 City, State, ZIP Code, Country
                                 </p>
                             </div>
-                        </div>
+                        </div> */}
                     </div>
 
                 </div>

@@ -22,6 +22,7 @@ import errorResponse from "@/lib/HandleError";
 import { useQuery } from "@tanstack/react-query";
 import Swal from "sweetalert2";
 import { useAuth } from "@/hooks/useAuth";
+import { FaPlusCircle } from "react-icons/fa";
 
 
 const FloatingBtn = () => {
@@ -140,7 +141,7 @@ const FloatingBtn = () => {
                         handleNoPayment();
                     }
                 }}>
-                    <IoMdAddCircle className="text-6xl lg:text-9xl text-primary cursor-pointer" />
+                    <IoMdAddCircle className="text-6xl lg:text-9xl text-primary cursor-pointer rounded-full bg-white" />
                 </div>
                 <Modal
                     title="Add new patient"

@@ -302,7 +302,21 @@ const CardSection = () => {
                                                     <HiOutlineCalendarDateRange className="text-xl" />
                                                     {formattedDate}
                                                 </p>
-                                                <div className="flex gap-4">
+                                                <div className="flex items-center gap-4">
+
+
+                                                    {
+                                                        progress >= 95 && (
+                                                            <button
+                                                                onClick={() => deletePatient(item?.id)}
+                                                                className="bg-red-500 text-white w-full shadow-sm rounded-lg py-2 px-4 "
+                                                            >
+                                                                Delete
+                                                            </button>
+                                                        )
+                                                    }
+
+
                                                     <p className="">
                                                         <NoteShow
                                                             id={item?.id}
@@ -324,6 +338,7 @@ const CardSection = () => {
 
                     {/* Pagination Controls */}
                     <div className="flex justify-center mt-4">
+
                         <button
                             onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
                             disabled={currentPage === 1}

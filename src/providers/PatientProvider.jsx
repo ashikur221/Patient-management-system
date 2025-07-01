@@ -5,6 +5,7 @@ import { tasks } from '@/lib/data/tasks';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
+import Swal from 'sweetalert2';
 
 const PatientProvider = ({ children }) => {
     const formRef = useRef();
@@ -36,28 +37,48 @@ const PatientProvider = ({ children }) => {
 
     // Function to delete a patient
     const deletePatient = async (id) => {
-        const toastId = toast.loading('Removing Patient...');
-        try {
-            const res = await axiosSecure.delete(`/patient-information/${id}`);
-            if (res) {
-                setPatients((prevPatients) => prevPatients.filter(patient => patient._id !== id));
-                queryClient.invalidateQueries(['statistics']);
-                toast.update(toastId, {
-                    render: 'Deleted successfully',
-                    type: 'success',
-                    isLoading: false,
-                    autoClose: 3000,
-                });
+
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then(async (result) => {
+            if (result.isConfirmed) {
+                const toastId = toast.loading('Removing Patient...');
+                try {
+                    const res = await axiosSecure.delete(`/patient-information/${id}`);
+                    if (res) {
+                        setPatients((prevPatients) => prevPatients.filter(patient => patient._id !== id));
+                        queryClient.invalidateQueries(['statistics']);
+                        toast.update(toastId, {
+                            render: 'Deleted successfully',
+                            type: 'success',
+                            isLoading: false,
+                            autoClose: 3000,
+                        });
+                    }
+                } catch (error) {
+                    console.log(error);
+                    toast.update(toastId, {
+                        render: 'Failed to delete patient',
+                        type: 'error',
+                        isLoading: false,
+                        autoClose: 3000,
+                    });
+                }
+
+
+
+
             }
-        } catch (error) {
-            console.log(error);
-            toast.update(toastId, {
-                render: 'Failed to delete patient',
-                type: 'error',
-                isLoading: false,
-                autoClose: 3000,
-            });
-        }
+        });
+
+
+
     };
 
 
