@@ -10,6 +10,7 @@ const content = (
             <li>🥉 <strong>Bronze:</strong> 50 patients</li>
             <li>🥈 <strong>Silver:</strong> 250 patients</li>
             <li>🥇 <strong>Gold:</strong> 500 patients</li>
+            <li>🥇 <strong>Platinum:</strong> 1000 patients</li>
         </ul>
         <p>
             These milestones reflect your real impact during clinical rotations and motivate you to keep going – one patient at a time.
@@ -20,10 +21,10 @@ const content = (
     </div>
 );
 
-const HoverText = ({ image }) => {
+const HoverText = ({ image, className }) => {
     return (
         <Popover content={content} title="DoDoc Award System">
-            <img src={image} className="w-12" alt="Bronze Stethoscope" />
+            <img src={image} className={`w-12 ${className}`} alt="Bronze Stethoscope" />
         </Popover>
     );
 };

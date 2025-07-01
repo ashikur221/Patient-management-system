@@ -15,7 +15,7 @@ const listData = [
     "Support: Email support available within 24 hours."
 ]
 
-const Subscription = () => {
+const  Subscription = () => {
     const axiosSecure = useAxiosSecure();
     const { data: plans, isLoading } = useQuery({
         queryKey: ['plans'],
@@ -60,7 +60,7 @@ const Subscription = () => {
                                     listItems = [
                                         "CHF 9.90 / month",
                                         "Monthly subscription – can be cancelled at any time (effective at the end of the current billing month)",
-                                        "You’re deep in it now: shifts, notes, patient flow.",
+                                        "All-inclusive access: full features, notes, progress bar, and unlimited patients.",
                                         "This plan keeps you on track throughout your rotation, with full access every month – for as long as you need it.",
                                         "Stay sharp. Stay organized"
 

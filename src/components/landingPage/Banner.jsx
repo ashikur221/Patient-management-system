@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import CommonBtn from "../common/CommonBtn";
 import CommonTitle from "../common/CommonTitle";
-import logo from "@/assets/images/dashboard1.png"
+import dashboard from "@/assets/images/dashboard1.png"
 import frame from "@/assets/images/bgframe.png"
 
 const Banner = () => {
@@ -45,7 +45,7 @@ const Banner = () => {
                             <p className="text-gray-500 text-[12px] lg:text-[24px] md:w-10/12">
                                 Dodoc – Stay Organized, Stay Focused  and Efficient — streamlining your clinic’s workflow, tracking patient progress,  and managing tasks with ease.
                             </p>
-                            <Link to={'/faq'}>
+                            <Link to={'/about'}>
                                 <CommonBtn className="px-12 py-2 bg-primary text-white mt-5">
                                     Learn More
                                 </CommonBtn>
@@ -58,7 +58,8 @@ const Banner = () => {
             </div>
 
             {/* main banner  */}
-            <img src={logo} alt="" className="mt-10 lg:mt-40" />
+
+                <img src={dashboard} alt="" className="mt-10 lg:mt-40 w-full" />
 
             <img src={frame} alt="" className="absolute left-0 top-0 -z-10" />
         </div>
