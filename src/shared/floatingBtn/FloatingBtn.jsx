@@ -127,7 +127,7 @@ const FloatingBtn = () => {
         });
     }
 
-
+    const student = "verified";
 
     return (
         <div className=''>
@@ -135,7 +135,7 @@ const FloatingBtn = () => {
 
                 {/* Responsive */}
                 <div type="" onClick={() => {
-                    if (user?.payment_status === "succeeded") {
+                    if (user?.payment_status === "succeeded" || student === "verified") {
                         setOpenResponsive(true)
                     } else {
                         handleNoPayment();

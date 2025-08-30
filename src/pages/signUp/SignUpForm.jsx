@@ -50,6 +50,7 @@ const SignUpForm = () => {
 
         // Append text fields
         formData.append("name", form.name.value);
+        formData.append("working_place", form.working_place.value);
         formData.append("email", form.email.value);
         formData.append("password", form.password.value);
         formData.append("password_confirmation", form.password_confirmation.value);
@@ -134,6 +135,16 @@ const SignUpForm = () => {
                             type="text"
                             name="email"
                             placeholder="Email Address"
+                            className="w-full px-10 py-2 border border-red-300 rounded-xl bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
+                        />
+                        <CiMail className="absolute top-3 left-3 text-lg" />
+                    </div>
+
+                    <div className="relative">
+                        <input
+                            type="text"
+                            name="working_place"
+                            placeholder="Working Place"
                             className="w-full px-10 py-2 border border-red-300 rounded-xl bg-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-400"
                         />
                         <CiMail className="absolute top-3 left-3 text-lg" />
