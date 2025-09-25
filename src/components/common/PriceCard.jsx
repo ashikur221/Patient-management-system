@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import SecondTitle from './SecondTitle';
 import CommonBtn from './CommonBtn';
 import { Link, useNavigate } from 'react-router-dom';
@@ -22,6 +22,7 @@ const PriceCard = ({
     const { user, getUserData } = useAuth();
     const navigate = useNavigate();
     const axiosSecure = useAxiosSecure();
+    const [coupon, setCoupon] = useState();
 
 
     // const handlePayment = async (id) => {
@@ -55,19 +56,22 @@ const PriceCard = ({
         } else {
             const payload = {
                 plan_id: id,
+                coupon
             }
+            console.log(payload)
+            setCoupon('');
 
-            try {
-                const res = await axiosSecure.post('/subscription/checkout', payload);
-                console.log(res)
-                if (res) {
-                    toast.success(res?.data?.message)
-                    window.location.href = res?.data?.url
-                    getUserData();
-                }
-            } catch (error) {
-                toast.success(error?.response?.data?.message)
-            }
+            // try {
+            //     const res = await axiosSecure.post('/subscription/checkout', payload);
+            //     console.log(res)
+            //     if (res) {
+            //         toast.success(res?.data?.message)
+            //         window.location.href = res?.data?.url
+            //         getUserData();
+            //     }
+            // } catch (error) {
+            //     toast.success(error?.response?.data?.message)
+            // }
         }
     }
 
@@ -78,6 +82,16 @@ const PriceCard = ({
 
 
                 <SecondTitle>{price}</SecondTitle>
+                {
+                    id === 1 && (
+                        <div className="my-5">
+                            <label htmlFor="">Coupon Code : </label>
+                            <input
+                                onChange={(e) => setCoupon(e.target.value)}
+                                type="text" className='bg-white text-black p-2 rounded-3xl' />
+                        </div>
+                    )
+                }
 
                 {id === 2 && (
                     <div className='my-4'>
@@ -87,6 +101,12 @@ const PriceCard = ({
 
                             –58%
                         </p>
+                        <div className="my-5">
+                            <label htmlFor="">Coupon Code : </label>
+                            <input
+                                onChange={(e) => setCoupon(e.target.value)}
+                                type="text" className='bg-white text-black p-2 rounded-3xl' />
+                        </div>
                         <p>(CHF 9.90 × 12 = CHF 118.80 vs. annual CHF 50 → about 58% savings)</p>
                     </div>
                 )}
@@ -103,6 +123,7 @@ const PriceCard = ({
             <div className="">
                 {
                     id === 3 ? <div className="flex justify-center ">
+
 
                         <CommonBtn className={btnStyle}>
 
