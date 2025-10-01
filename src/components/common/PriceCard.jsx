@@ -56,22 +56,22 @@ const PriceCard = ({
         } else {
             const payload = {
                 plan_id: id,
-                coupon
+                coupon_code:coupon
             }
             console.log(payload)
             setCoupon('');
 
-            // try {
-            //     const res = await axiosSecure.post('/subscription/checkout', payload);
-            //     console.log(res)
-            //     if (res) {
-            //         toast.success(res?.data?.message)
-            //         window.location.href = res?.data?.url
-            //         getUserData();
-            //     }
-            // } catch (error) {
-            //     toast.success(error?.response?.data?.message)
-            // }
+            try {
+                const res = await axiosSecure.post('/subscription/checkout', payload);
+                console.log(res)
+                if (res) {
+                    toast.success(res?.data?.message)
+                    window.location.href = res?.data?.url
+                    getUserData();
+                }
+            } catch (error) {
+                toast.success(error?.response?.data?.message)
+            }
         }
     }
 
