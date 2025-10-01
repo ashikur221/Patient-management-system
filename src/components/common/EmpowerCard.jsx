@@ -15,9 +15,9 @@ const EmpowerCard = () => {
                     <CommonDescription className="mt-4">
                         The intuitive tool designed to simplify patient management and task tracking, so you can focus on what truly matters.
                     </CommonDescription>
-                    <CommonBtn className="text-white bg-primary px-4 py-3 mt-6">
+                    {/* <CommonBtn className="text-white bg-primary px-4 py-3 mt-6">
                         Download DoDoc App
-                    </CommonBtn>
+                    </CommonBtn> */}
                 </div>
 
                 {/* Right Image */}

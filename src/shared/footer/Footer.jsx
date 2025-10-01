@@ -19,13 +19,13 @@ const Footer = () => {
             </Link>
           </div>
           <div className="hidden md:block">
-            <ul className='text-black flex gap-2 lg:gap-5'>
+            {/* <ul className='text-black flex gap-2 lg:gap-5'>
               <NavLink className={navLinkClass} to={'/'}>Terms</NavLink>
               <NavLink className={navLinkClass} to={'/'}>Privacy</NavLink>
               <NavLink className={navLinkClass} to={'/'}>Cookies</NavLink>
-            </ul>
+            </ul> */}
           </div>
-          <div className="text-white flex gap-3">
+          {/* <div className="text-white flex gap-3">
 
 
             <div className="border-2 rounded-full p-2 ">
@@ -40,7 +40,7 @@ const Footer = () => {
               <FaTwitter className='text-blue-500' />
             </div>
 
-          </div>
+          </div> */}
         </div>
       </div>
     </div>
